@@ -1,0 +1,8 @@
+========================== STATISTICS ==========================
+Shared memory: key 0x5A20 id 6 | PID 764 | updated every second
+================================================================
+[06:27:30.143] LIVE  DISHES SERVED:   0 | AVERAGE PREPARATION TIME:     0.00 ms | RECEIVED:   2 | COOKING NOW:  1
+================================================================
+STATISTICS: KITCHEN CLOSED, FINAL VALUES
+[06:27:30.746] FINAL DISHES SERVED:   2 | AVERAGE PREPARATION TIME:   450.50 ms | RECEIVED:   2 | COOKING NOW:  0
+================================================================

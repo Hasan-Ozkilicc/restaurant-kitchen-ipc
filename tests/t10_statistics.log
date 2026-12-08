@@ -1,0 +1,12 @@
+STATISTICS: SHARED MEMORY NOT FOUND, WAITING FOR ./cozinha TO START...
+========================== STATISTICS ==========================
+Shared memory: key 0x5A20 id 9 | PID 824 | updated every second
+================================================================
+[06:27:39.397] LIVE  DISHES SERVED:   0 | AVERAGE PREPARATION TIME:     0.00 ms | RECEIVED:   4 | COOKING NOW:  1
+[06:27:40.397] LIVE  DISHES SERVED:   1 | AVERAGE PREPARATION TIME:   801.00 ms | RECEIVED:   5 | COOKING NOW:  1
+[06:27:41.397] LIVE  DISHES SERVED:   3 | AVERAGE PREPARATION TIME:   700.33 ms | RECEIVED:   6 | COOKING NOW:  1
+[06:27:42.397] LIVE  DISHES SERVED:   5 | AVERAGE PREPARATION TIME:   680.40 ms | RECEIVED:   6 | COOKING NOW:  1
+================================================================
+STATISTICS: KITCHEN CLOSED, FINAL VALUES
+[06:27:42.805] FINAL DISHES SERVED:   6 | AVERAGE PREPARATION TIME:   650.50 ms | RECEIVED:   6 | COOKING NOW:  0
+================================================================

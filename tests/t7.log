@@ -1,0 +1,6 @@
+USAGE: ./cozinha <orders_file> <num_cooks> <queue_capacity> <num_stoves>
+EXAMPLE: ./cozinha orders.txt 3 5 2
+ERROR: num_cooks must be an integer between 1 and 64
+ERROR: queue_capacity must be an integer between 1 and 1000
+ERROR: num_stoves must be an integer between 1 and 64
+missing_file.txt: No such file or directory

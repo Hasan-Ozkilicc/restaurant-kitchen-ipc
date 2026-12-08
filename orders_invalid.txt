@@ -1,0 +1,10 @@
+order_id;dish;preparation_time_ms
+1;grilled_steak;500
+
+text without any format
+2;;300
+-3;mixed_salad;200
+4;vegetable_soup;-10
+5;cheeseburger;abc
+6;tomato_soup;300;extra
+7;rice_pudding;400

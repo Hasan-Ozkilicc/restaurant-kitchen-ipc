@@ -1,0 +1,118 @@
+TEST 1 - NORMAL LOAD: ./cozinha orders.txt 3 5 2
+  exit codes: kitchen=0 panel=0 statistics=0
+  orders in file: 10
+  TOTAL DISHES SERVED:              10
+  dishes shown on the panel: 10
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 2 - FULL QUEUE: ./cozinha orders.txt 3 1 2
+  exit codes: kitchen=0 panel=0 statistics=0
+  times the receptionist waited: 9
+  Max orders in queue:              1 (capacity 1)
+  TOTAL DISHES SERVED:              10
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 3 - ONE STOVE: ./cozinha orders.txt 4 5 1
+  exit codes: kitchen=0 panel=0 statistics=0
+  max dishes cooking at the same time (from the log): 1
+  Max stoves used at the same time: 1 (stoves 1) -> OK
+  TOTAL DISHES SERVED:              10
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 3B - TWO STOVES, 4 COOKS: ./cozinha orders.txt 4 5 2
+  exit codes: kitchen=0 panel=0 statistics=0
+  max dishes cooking at the same time (from the log): 2
+  Max stoves used at the same time: 2 (stoves 2) -> OK
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 4 - RESIDUAL RESOURCES (after all the tests above)
+  
+  ------ Message Queues --------
+  key        msqid      owner      perms      used-bytes   messages    
+  
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 5 - SHARED MEMORY / STATISTICS (values from test 1)
+  kitchen: TOTAL DISHES SERVED:              10
+  kitchen: Average preparation time:         1250.50 ms
+  statistics: STATISTICS: KITCHEN CLOSED, FINAL VALUES
+  statistics: [06:27:03.321] FINAL DISHES SERVED:  10 | AVERAGE PREPARATION TIME:  1250.50 ms | RECEIVED:  10 | COOKING NOW:  0
+  
+  ------ Shared Memory Segments --------
+  key        shmid      owner      perms      bytes      nattch     status      
+  
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 6 - INVALID LINES IN THE FILE: ./cozinha orders_invalid.txt 2 3 1
+  exit codes: kitchen=0 panel=0 statistics=0
+  LINE 4 IGNORED (INVALID FORMAT): "text without any format"
+  LINE 5 IGNORED (INVALID FORMAT): "2;;300"
+  LINE 6 IGNORED (INVALID FORMAT): "-3;mixed_salad;200"
+  LINE 7 IGNORED (INVALID FORMAT): "4;vegetable_soup;-10"
+  LINE 8 IGNORED (INVALID FORMAT): "5;cheeseburger;abc"
+  LINE 9 IGNORED (INVALID FORMAT): "6;tomato_soup;300;extra"
+  Invalid lines ignored:            6
+  TOTAL DISHES SERVED:              2
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 7 - INVALID ARGUMENTS
+  no arguments -> exit 1
+  0 cooks -> exit 1
+  capacity abc -> exit 1
+  -1 stoves -> exit 1
+  missing file -> exit 1
+  USAGE: ./cozinha <orders_file> <num_cooks> <queue_capacity> <num_stoves>
+  EXAMPLE: ./cozinha orders.txt 3 5 2
+  ERROR: num_cooks must be an integer between 1 and 64
+  ERROR: queue_capacity must be an integer between 1 and 1000
+  ERROR: num_stoves must be an integer between 1 and 64
+  missing_file.txt: No such file or directory
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 8 - ORDERED SHUTDOWN WITH Ctrl+C (SIGINT after 1.5 s)
+  kitchen exit=1
+  SIGNAL 2 RECEIVED: KITCHEN IS CLOSING, QUEUED ORDERS WILL BE CANCELLED (SEND AGAIN TO FORCE EXIT)
+  COOK 1: ORDER 5 (vegetable_soup) CANCELLED, KITCHEN IS CLOSING
+  COOK 1: ORDER 6 (cheeseburger) CANCELLED, KITCHEN IS CLOSING
+  COOK 1: ORDER 7 (tomato_soup) CANCELLED, KITCHEN IS CLOSING
+  COOK 1: ORDER 8 (grilled_octopus) CANCELLED, KITCHEN IS CLOSING
+  COOK 1: ORDER 9 (steak_sandwich) CANCELLED, KITCHEN IS CLOSING
+  COOK 1: ORDER 10 (rice_pudding) CANCELLED, KITCHEN IS CLOSING
+  KITCHEN: SERVICE WAS INTERRUPTED BY A SIGNAL
+  Orders cancelled (closing):       6
+  TOTAL DISHES SERVED:              4
+  dishes shown on the panel: 4
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 9 - PANEL STARTED AFTER THE KITCHEN (3 s later)
+  kitchen exit=0
+  dishes shown on the panel: 6
+  KITCHEN: PANEL CONFIRMED THAT IT SHOWED 6 DISHES
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 10 - STATISTICS STARTED BEFORE THE KITCHEN
+  kitchen exit=0
+  STATISTICS: SHARED MEMORY NOT FOUND, WAITING FOR ./cozinha TO START...
+  STATISTICS: KITCHEN CLOSED, FINAL VALUES
+  [06:27:42.805] FINAL DISHES SERVED:   6 | AVERAGE PREPARATION TIME:   650.50 ms | RECEIVED:   6 | COOKING NOW:  0
+  TOTAL DISHES SERVED:              6
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+TEST 11 - KITCHEN WITHOUT PANEL (timeout 10 s)
+  kitchen exit=1
+  KITCHEN: PANEL DID NOT ANSWER IN 10 s (IS ./painel RUNNING?)
+  ipcs -q: message queue removed -> OK
+  ipcs -m: shared memory removed -> OK
+
+ALL TESTS FINISHED. LOGS IN ./tests/

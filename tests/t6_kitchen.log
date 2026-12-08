@@ -1,0 +1,52 @@
+===================== KITCHEN OPEN =====================
+Orders file: orders_invalid.txt | Cooks: 2 | Queue capacity: 3 | Stoves: 1
+Message queue: key 0x5A10 id 6 | Shared memory: key 0x5A20 id 6
+PID 758 (Ctrl+C closes the kitchen in an ordered way)
+========================================================
+[06:27:29.843 | +     3 ms] COOK 1: READY
+[06:27:29.843 | +     3 ms] RECEPTIONIST: STARTED READING ORDERS
+[06:27:29.843 | +     3 ms] COOK 2: READY
+[06:27:29.843 | +     3 ms] RECEPTIONIST: ORDER 1 (grilled_steak, 500 ms) RECEIVED IN THE QUEUE [1/3]
+[06:27:29.844 | +     3 ms] RECEPTIONIST: LINE 4 IGNORED (INVALID FORMAT): "text without any format"
+[06:27:29.844 | +     3 ms] RECEPTIONIST: LINE 5 IGNORED (INVALID FORMAT): "2;;300"
+[06:27:29.844 | +     3 ms] RECEPTIONIST: LINE 6 IGNORED (INVALID FORMAT): "-3;mixed_salad;200"
+[06:27:29.844 | +     3 ms] RECEPTIONIST: LINE 7 IGNORED (INVALID FORMAT): "4;vegetable_soup;-10"
+[06:27:29.844 | +     3 ms] RECEPTIONIST: LINE 8 IGNORED (INVALID FORMAT): "5;cheeseburger;abc"
+[06:27:29.844 | +     3 ms] RECEPTIONIST: LINE 9 IGNORED (INVALID FORMAT): "6;tomato_soup;300;extra"
+[06:27:29.844 | +     3 ms] RECEPTIONIST: ORDER 7 (rice_pudding, 400 ms) RECEIVED IN THE QUEUE [1/3]
+[06:27:29.844 | +     3 ms] COOK 1: TOOK ORDER 1 (grilled_steak) FROM THE QUEUE (WAITED 0 ms)
+[06:27:29.844 | +     3 ms] COOK 1: RESERVED STOVE 1 (STOVES IN USE: 1/1)
+[06:27:29.844 | +     3 ms] COOK 1: STARTED PREPARING ORDER 1 (grilled_steak, 500 ms) ON STOVE 1
+[06:27:29.844 | +     3 ms] RECEPTIONIST: NO MORE ORDERS (2 READ), TELLING 2 COOKS TO FINISH
+[06:27:29.844 | +     3 ms] COOK 2: TOOK ORDER 7 (rice_pudding) FROM THE QUEUE (WAITED 0 ms)
+[06:27:30.344 | +   503 ms] COOK 1: FINISHED ORDER 1 (grilled_steak) IN 500 ms
+[06:27:30.344 | +   503 ms] COOK 1: RELEASED STOVE 1 (STOVES IN USE: 0/1)
+[06:27:30.344 | +   504 ms] COOK 1: SENT ORDER 1 (grilled_steak) TO THE PANEL
+[06:27:30.344 | +   504 ms] COOK 1: NO MORE ORDERS, LEAVING THE KITCHEN
+[06:27:30.344 | +   504 ms] COOK 2: RESERVED STOVE 1 (STOVES IN USE: 1/1)
+[06:27:30.344 | +   504 ms] COOK 2: STARTED PREPARING ORDER 7 (rice_pudding, 400 ms) ON STOVE 1
+[06:27:30.744 | +   905 ms] COOK 2: FINISHED ORDER 7 (rice_pudding) IN 401 ms
+[06:27:30.744 | +   905 ms] COOK 2: RELEASED STOVE 1 (STOVES IN USE: 0/1)
+[06:27:30.744 | +   905 ms] COOK 2: SENT ORDER 7 (rice_pudding) TO THE PANEL
+[06:27:30.744 | +   905 ms] COOK 2: NO MORE ORDERS, LEAVING THE KITCHEN
+[06:27:30.745 | +   905 ms] KITCHEN: ALL THREADS FINISHED
+[06:27:30.745 | +   905 ms] KITCHEN: END OF SERVICE MESSAGE SENT TO THE PANEL (2 DISHES)
+[06:27:30.745 | +   905 ms] KITCHEN: WAITING FOR THE PANEL TO CONFIRM (MAX 10 s)
+[06:27:30.745 | +   905 ms] KITCHEN: PANEL CONFIRMED THAT IT SHOWED 2 DISHES
+
+---------------- KITCHEN SUMMARY ----------------
+Orders read from file:            2
+Invalid lines ignored:            6
+Orders cancelled (closing):       0
+Messages that failed to send:     0
+TOTAL DISHES SERVED:              2
+Average preparation time:         450.50 ms
+Average waiting time in queue:    0.00 ms
+Receptionist waits (queue full):  0
+Max orders in queue:              2 (capacity 3)
+Max stoves used at the same time: 1 (stoves 1) -> OK
+Total time:                       906 ms
+-------------------------------------------------
+MESSAGE QUEUE REMOVED (ID 6)
+SHARED MEMORY REMOVED (ID 6)
+ALL RESOURCES RELEASED. KITCHEN CLOSED.

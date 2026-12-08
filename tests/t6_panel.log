@@ -1,0 +1,10 @@
+========================= COUNTER PANEL =========================
+Message queue: key 0x5A10 id 6 | PID 756
+Waiting for dishes from the kitchen...
+=================================================================
+[06:27:30.344] DISH READY -> ORDER #1    | grilled_steak        | COOK 1  | STOVE 1  |   500 ms | FINISHED AT 06:27:30.344
+[06:27:30.745] DISH READY -> ORDER #7    | rice_pudding         | COOK 2  | STOVE 1  |   401 ms | FINISHED AT 06:27:30.744
+[06:27:30.745] END OF SERVICE RECEIVED (KITCHEN SERVED 2 DISHES)
+=================================================================
+TOTAL DISHES SHOWN ON THE PANEL: 2
+=================================================================

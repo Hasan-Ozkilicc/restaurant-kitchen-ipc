@@ -1,0 +1,76 @@
+===================== KITCHEN OPEN =====================
+Orders file: orders_short.txt | Cooks: 3 | Queue capacity: 5 | Stoves: 2
+Message queue: key 0x5A10 id 10 | Shared memory: key 0x5A20 id 10
+PID 845 (Ctrl+C closes the kitchen in an ordered way)
+========================================================
+[06:27:42.813 | +     0 ms] COOK 1: READY
+[06:27:42.813 | +     0 ms] COOK 2: READY
+[06:27:42.813 | +     0 ms] RECEPTIONIST: STARTED READING ORDERS
+[06:27:42.813 | +     0 ms] COOK 3: READY
+[06:27:42.813 | +     0 ms] RECEPTIONIST: ORDER 1 (grilled_steak, 800 ms) RECEIVED IN THE QUEUE [1/5]
+[06:27:42.813 | +     0 ms] RECEPTIONIST: ORDER 2 (mixed_salad, 300 ms) RECEIVED IN THE QUEUE [2/5]
+[06:27:42.813 | +     0 ms] COOK 1: TOOK ORDER 1 (grilled_steak) FROM THE QUEUE (WAITED 0 ms)
+[06:27:42.813 | +     0 ms] COOK 1: RESERVED STOVE 1 (STOVES IN USE: 1/2)
+[06:27:42.813 | +     0 ms] COOK 1: STARTED PREPARING ORDER 1 (grilled_steak, 800 ms) ON STOVE 1
+[06:27:42.813 | +     0 ms] RECEPTIONIST: ORDER 3 (duck_rice, 1000 ms) RECEIVED IN THE QUEUE [2/5]
+[06:27:42.813 | +     0 ms] COOK 2: TOOK ORDER 2 (mixed_salad) FROM THE QUEUE (WAITED 0 ms)
+[06:27:42.813 | +     0 ms] COOK 2: RESERVED STOVE 2 (STOVES IN USE: 2/2)
+[06:27:42.813 | +     0 ms] COOK 2: STARTED PREPARING ORDER 2 (mixed_salad, 300 ms) ON STOVE 2
+[06:27:42.813 | +     0 ms] RECEPTIONIST: ORDER 4 (vegetable_soup, 400 ms) RECEIVED IN THE QUEUE [2/5]
+[06:27:42.813 | +     0 ms] COOK 3: TOOK ORDER 3 (duck_rice) FROM THE QUEUE (WAITED 0 ms)
+[06:27:42.813 | +     0 ms] RECEPTIONIST: ORDER 5 (cheeseburger, 900 ms) RECEIVED IN THE QUEUE [2/5]
+[06:27:42.813 | +     0 ms] RECEPTIONIST: ORDER 6 (steak_sandwich, 500 ms) RECEIVED IN THE QUEUE [3/5]
+[06:27:42.813 | +     0 ms] RECEPTIONIST: NO MORE ORDERS (6 READ), TELLING 3 COOKS TO FINISH
+[06:27:43.113 | +   300 ms] COOK 2: FINISHED ORDER 2 (mixed_salad) IN 300 ms
+[06:27:43.113 | +   300 ms] COOK 2: RELEASED STOVE 2 (STOVES IN USE: 1/2)
+[06:27:43.113 | +   300 ms] COOK 2: SENT ORDER 2 (mixed_salad) TO THE PANEL
+[06:27:43.113 | +   300 ms] COOK 2: TOOK ORDER 4 (vegetable_soup) FROM THE QUEUE (WAITED 300 ms)
+[06:27:43.113 | +   300 ms] COOK 2: RESERVED STOVE 2 (STOVES IN USE: 2/2)
+[06:27:43.113 | +   300 ms] COOK 2: STARTED PREPARING ORDER 4 (vegetable_soup, 400 ms) ON STOVE 2
+[06:27:43.513 | +   700 ms] COOK 2: FINISHED ORDER 4 (vegetable_soup) IN 400 ms
+[06:27:43.513 | +   700 ms] COOK 2: RELEASED STOVE 2 (STOVES IN USE: 1/2)
+[06:27:43.513 | +   700 ms] COOK 2: SENT ORDER 4 (vegetable_soup) TO THE PANEL
+[06:27:43.513 | +   700 ms] COOK 2: TOOK ORDER 5 (cheeseburger) FROM THE QUEUE (WAITED 700 ms)
+[06:27:43.513 | +   700 ms] COOK 2: RESERVED STOVE 2 (STOVES IN USE: 2/2)
+[06:27:43.513 | +   700 ms] COOK 2: STARTED PREPARING ORDER 5 (cheeseburger, 900 ms) ON STOVE 2
+[06:27:43.613 | +   800 ms] COOK 1: FINISHED ORDER 1 (grilled_steak) IN 800 ms
+[06:27:43.613 | +   800 ms] COOK 1: RELEASED STOVE 1 (STOVES IN USE: 1/2)
+[06:27:43.613 | +   800 ms] COOK 1: SENT ORDER 1 (grilled_steak) TO THE PANEL
+[06:27:43.613 | +   800 ms] COOK 3: RESERVED STOVE 1 (STOVES IN USE: 2/2)
+[06:27:43.613 | +   800 ms] COOK 3: STARTED PREPARING ORDER 3 (duck_rice, 1000 ms) ON STOVE 1
+[06:27:43.613 | +   800 ms] COOK 1: TOOK ORDER 6 (steak_sandwich) FROM THE QUEUE (WAITED 800 ms)
+[06:27:44.414 | +  1600 ms] COOK 2: FINISHED ORDER 5 (cheeseburger) IN 901 ms
+[06:27:44.414 | +  1601 ms] COOK 2: RELEASED STOVE 2 (STOVES IN USE: 1/2)
+[06:27:44.414 | +  1601 ms] COOK 2: SENT ORDER 5 (cheeseburger) TO THE PANEL
+[06:27:44.414 | +  1601 ms] COOK 2: NO MORE ORDERS, LEAVING THE KITCHEN
+[06:27:44.414 | +  1601 ms] COOK 1: RESERVED STOVE 2 (STOVES IN USE: 2/2)
+[06:27:44.414 | +  1601 ms] COOK 1: STARTED PREPARING ORDER 6 (steak_sandwich, 500 ms) ON STOVE 2
+[06:27:44.613 | +  1800 ms] COOK 3: FINISHED ORDER 3 (duck_rice) IN 1000 ms
+[06:27:44.613 | +  1800 ms] COOK 3: RELEASED STOVE 1 (STOVES IN USE: 1/2)
+[06:27:44.613 | +  1800 ms] COOK 3: SENT ORDER 3 (duck_rice) TO THE PANEL
+[06:27:44.613 | +  1800 ms] COOK 3: NO MORE ORDERS, LEAVING THE KITCHEN
+[06:27:44.914 | +  2101 ms] COOK 1: FINISHED ORDER 6 (steak_sandwich) IN 501 ms
+[06:27:44.914 | +  2101 ms] COOK 1: RELEASED STOVE 2 (STOVES IN USE: 0/2)
+[06:27:44.914 | +  2101 ms] COOK 1: SENT ORDER 6 (steak_sandwich) TO THE PANEL
+[06:27:44.914 | +  2101 ms] COOK 1: NO MORE ORDERS, LEAVING THE KITCHEN
+[06:27:44.914 | +  2101 ms] KITCHEN: ALL THREADS FINISHED
+[06:27:44.914 | +  2101 ms] KITCHEN: END OF SERVICE MESSAGE SENT TO THE PANEL (6 DISHES)
+[06:27:44.914 | +  2101 ms] KITCHEN: WAITING FOR THE PANEL TO CONFIRM (MAX 10 s)
+[06:27:54.914 | + 12101 ms] KITCHEN: PANEL DID NOT ANSWER IN 10 s (IS ./painel RUNNING?)
+
+---------------- KITCHEN SUMMARY ----------------
+Orders read from file:            6
+Invalid lines ignored:            0
+Orders cancelled (closing):       0
+Messages that failed to send:     0
+TOTAL DISHES SERVED:              6
+Average preparation time:         650.33 ms
+Average waiting time in queue:    300.00 ms
+Receptionist waits (queue full):  0
+Max orders in queue:              5 (capacity 5)
+Max stoves used at the same time: 2 (stoves 2) -> OK
+Total time:                       12102 ms
+-------------------------------------------------
+MESSAGE QUEUE REMOVED (ID 10)
+SHARED MEMORY REMOVED (ID 10)
+ALL RESOURCES RELEASED. KITCHEN CLOSED.

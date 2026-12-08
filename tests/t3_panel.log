@@ -1,0 +1,18 @@
+========================= COUNTER PANEL =========================
+Message queue: key 0x5A10 id 4 | PID 694
+Waiting for dishes from the kitchen...
+=================================================================
+[06:27:11.771] DISH READY -> ORDER #1    | grilled_steak        | COOK 1  | STOVE 1  |  1501 ms | FINISHED AT 06:27:11.771
+[06:27:12.071] DISH READY -> ORDER #2    | mixed_salad          | COOK 2  | STOVE 1  |   300 ms | FINISHED AT 06:27:12.071
+[06:27:14.273] DISH READY -> ORDER #3    | duck_rice            | COOK 3  | STOVE 1  |  2201 ms | FINISHED AT 06:27:14.273
+[06:27:16.074] DISH READY -> ORDER #4    | roast_codfish        | COOK 4  | STOVE 1  |  1801 ms | FINISHED AT 06:27:16.074
+[06:27:16.677] DISH READY -> ORDER #5    | vegetable_soup       | COOK 1  | STOVE 1  |   600 ms | FINISHED AT 06:27:16.677
+[06:27:18.679] DISH READY -> ORDER #6    | cheeseburger         | COOK 2  | STOVE 1  |  2001 ms | FINISHED AT 06:27:18.679
+[06:27:19.080] DISH READY -> ORDER #10   | rice_pudding         | COOK 2  | STOVE 1  |   401 ms | FINISHED AT 06:27:19.079
+[06:27:21.581] DISH READY -> ORDER #8    | grilled_octopus      | COOK 4  | STOVE 1  |  2501 ms | FINISHED AT 06:27:21.581
+[06:27:22.282] DISH READY -> ORDER #9    | steak_sandwich       | COOK 1  | STOVE 1  |   701 ms | FINISHED AT 06:27:22.281
+[06:27:22.782] DISH READY -> ORDER #7    | tomato_soup          | COOK 3  | STOVE 1  |   501 ms | FINISHED AT 06:27:22.782
+[06:27:22.782] END OF SERVICE RECEIVED (KITCHEN SERVED 10 DISHES)
+=================================================================
+TOTAL DISHES SHOWN ON THE PANEL: 10
+=================================================================
